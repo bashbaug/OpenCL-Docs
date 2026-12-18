@@ -272,6 +272,7 @@ server's OpenCL/api-docs repository.
         <type category="define">typedef <type>cl_bitfield</type>      <name>cl_device_memory_controls_capabilities_arm</name>;</type>
         <type category="define">typedef <type>cl_bitfield</type>      <name>cl_mem_coherency_flags_arm</name>;</type>
         <type category="define">typedef <type>cl_uint</type>          <name>cl_kernel_exec_info_local_memory_backing_arm</name>;</type>
+        <type category="define">typedef <type>cl_uint</type>          <name>cl_kernel_exec_info_dispatch_type_intel</name>;</type>
 
             <comment>Structure types</comment>
         <type category="struct" name="cl_dx9_surface_info_khr">
@@ -2571,9 +2572,15 @@ server's OpenCL/api-docs repository.
         <enum value="0x4254"        name="CL_DEVICE_NUM_EUS_PER_SUB_SLICE_INTEL" group="cl_device_info"/>
         <enum value="0x4255"        name="CL_DEVICE_NUM_THREADS_PER_EU_INTEL" group="cl_device_info"/>
         <enum value="0x4256"        name="CL_DEVICE_FEATURE_CAPABILITIES_INTEL" group="cl_device_info"/>
-            <unused start="0x4257" end="0x4259"/>
+        <enum value="0x4257"        name="CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_INTEL" group="cl_kernel_exec_info"/>
+            <unused start="0x4258" end="0x4259"/>
         <enum value="0x425A"        name="CL_KERNEL_ALLOCATIONS_INFO_INTEL" group="cl_kernel_work_group_info"/>
             <unused start="0x425B" end="0x425F"/>
+    </enums>
+
+    <enums name="cl_kernel_exec_info_dispatch_type_intel" comment="cl_intel_concurrent_dispatch dispatch types">
+        <enum value="0"             name="CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_DEFAULT_INTEL" group="cl_kernel_exec_info_dispatch_type_intel"/>
+        <enum value="1"             name="CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_CONCURRENT_INTEL" group="cl_kernel_exec_info_dispatch_type_intel"/>
     </enums>
 
     <enums start="0x4260" end="0x426F" name="enums.4260" vendor="Codeplay">
@@ -4731,6 +4738,15 @@ server's OpenCL/api-docs repository.
             <param><type>size_t</type>                                  <name>param_value_size</name></param>
             <param><type>void</type>*                                   <name>param_value</name></param>
             <param><type>size_t</type>*                                 <name>param_value_size_ret</name></param>
+        </command>
+        <command>
+            <proto><type>cl_int</type>                                  <name>clGetKernelMaxConcurrentWorkGroupCountINTEL</name></proto>
+            <param><type>cl_command_queue</type>                        <name>command_queue</name></param>
+            <param><type>cl_kernel</type>                               <name>kernel</name></param>
+            <param><type>cl_uint</type>                                 <name>work_dim</name></param>
+            <param>const <type>size_t</type>*                           <name>global_work_offset</name></param>
+            <param>const <type>size_t</type>*                           <name>local_work_size</name></param>
+            <param><type>size_t</type>*                                 <name>max_work_group_count</name></param>
         </command>
     </commands>
 
@@ -8319,6 +8335,21 @@ server's OpenCL/api-docs repository.
                 <enum name="CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_GLOBAL_ARM"/>
                 <enum name="CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_COMPUTE_UNIT_ARM"/>
                 <enum name="CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_AUTO_ARM"/>
+            </require>
+        </extension>
+        <extension name="cl_intel_concurrent_dispatch" revision="1.0.0" supported="opencl">
+            <require comment="Types">
+                <type name="cl_kernel_exec_info_dispatch_type_intel"/>
+            </require>
+            <require comment="cl_kernel_exec_info_dispatch_type_intel">
+                <enum name="CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_DEFAULT_INTEL"/>
+                <enum name="CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_CONCURRENT_INTEL"/>
+            </require>
+            <require comment="cl_kernel_exec_info ">
+                <enum name="CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_INTEL"/>
+            </require>
+            <require>
+                <command name="clGetKernelMaxConcurrentWorkGroupCountINTEL"/>
             </require>
         </extension>
     </extensions>
